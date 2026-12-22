@@ -1,4 +1,4 @@
-# Titleholder
+# Best Model Today
 
 The best AI model in every category, checked every day.
 

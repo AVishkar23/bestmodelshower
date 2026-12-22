@@ -13,9 +13,9 @@ from fields import AA, ARENA, CATEGORIES, FIELDS, ORG_NAMES
 
 ROOT = pathlib.Path(__file__).parent
 SITE, DIST = ROOT / "site", ROOT / "dist"
-NAME = "Titleholder"
+NAME = "Best Model Today"
 WORKS = json.loads((ROOT / "artworks.json").read_text())
-URL = os.environ.get("SITE_URL", "").rstrip("/")
+URL = os.environ.get("SITE_URL", "").rstrip("/").replace("http://", "https://")
 INDEX = os.environ.get("LINK_INDEX", "")          # "index.html" where folders have no index
 SOURCE_URL = {ARENA: "https://arena.ai/leaderboard", AA: "https://artificialanalysis.ai/"}
 e = html.escape
@@ -140,7 +140,7 @@ def page(title, desc, body, path="", home=False):
 <style>{css}</style>
 </head>
 <body><div class="in">
-<header class="top">{f'<a href="{go(root, "trending")}" data-go>Trending</a>' if home else f'<a href="{go(root)}" data-go>All categories</a>'}<a class="script" href="{go(root)}" data-go>{NAME}</a><a href="{go(root, 'how-it-works')}" data-go>How it works</a></header>
+<header class="top">{f'<a href="{go(root, "trending")}" data-go>Trending</a>' if home else f'<a href="{go(root)}" data-go>All<span class="wide">&nbsp;categories</span></a>'}<a class="script" href="{go(root)}" data-go>{NAME}</a><a href="{go(root, 'how-it-works')}" data-go><span class="wide">How it works</span><span class="slim">About</span></a></header>
 {body.replace("ROOT/", root + "/")}
 </div>
 <script type="speculationrules">{spec}</script>
@@ -157,7 +157,7 @@ def go(root, key=""):
 def footer(checked, sources, key="overall"):
     more = f' Second opinions, voice, music and speed from <a href="{SOURCE_URL[AA]}">{AA}</a>.' if AA in sources else ""
     return f"""<footer><p>Last checked <time data-checked datetime="{checked.isoformat()}">{checked:%b} {checked.day}, {checked:%H:%M} UTC</time>.</p>
-<p>Rankings from <a href="{SOURCE_URL[ARENA]}">Arena</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with model names tidied.{more} {NAME} is independent and not connected to any company listed. {credit(key)}</p></footer>"""
+<p>Rankings from <a href="{SOURCE_URL[ARENA]}">Arena</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with model names tidied.{more} This site is independent and not connected to any company listed. {credit(key)}</p></footer>"""
 
 
 def categories(live):

@@ -32,7 +32,7 @@ class BadData(Exception):
 def get(url, headers=None, tries=3):
     for n in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "titleholder/1.0", **(headers or {})})
+            req = urllib.request.Request(url, headers={"User-Agent": "bestmodel.today/1.0", **(headers or {})})
             with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read()
         except Exception:

@@ -1,5 +1,7 @@
 """Run with: python -m unittest discover tests"""
+import contextlib
 import datetime as dt
+import io
 import json
 import os
 import pathlib
@@ -100,7 +102,7 @@ class EndToEnd(unittest.TestCase):
     def run_update(self, tmp, arena_fn, aa_fn=None, key=""):
         with mock.patch.object(update, "DATA", tmp), mock.patch.object(update, "fetch_arena", arena_fn), \
              mock.patch.object(update, "fetch_aa", aa_fn or mock.Mock(side_effect=AssertionError)), \
-             mock.patch.dict(os.environ, {"AA_API_KEY": key}):
+             mock.patch.dict(os.environ, {"AA_API_KEY": key}), contextlib.redirect_stdout(io.StringIO()):
             update.main()
         return json.loads((tmp / "current.json").read_text())["fields"], json.loads((tmp / "history.json").read_text())
 

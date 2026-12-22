@@ -2,8 +2,7 @@ name: Refresh and publish
 
 on:
   schedule:
-    - cron: "23 5 * * *"    # shortly after Arena's nightly publish (around 04:00 UTC)
-    - cron: "23 17 * * *"   # second pass, in case the first was late or failed
+    - cron: "23 1,5,9,13,17,21 * * *"   # every four hours; Arena publishes around 04:00 UTC
   push:
     branches: [main]
     paths-ignore: ["data/**", "README.md"]

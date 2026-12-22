@@ -15,12 +15,13 @@ import urllib.request
 
 import pyarrow.parquet as pq
 
-from fields import AA, AA_API, ARENA, FIELDS, ORG_ALIAS
-from names import org_key, same_key, split
+from fields import AA, AA_API, ARENA, FIELDS, ORG_ALIAS, ORG_NAMES
+from names import listed, org_key, same_key, split
 
 ROOT = pathlib.Path(__file__).parent
 DATA = ROOT / "data"
 HF = "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main"
+ROUTER = "https://openrouter.ai/api/v1/models"
 CLOSED = {"", "-", "other", "unknown", "proprietary"}
 TOP = 10
 
@@ -126,6 +127,32 @@ def fetch_aa(path, key):
         page += 1
 
 
+# ---- New releases ----------------------------------------------------------
+
+def releases(models, ranked, today, days=30):
+    """Models that known makers released lately, newest first.
+
+    Rankings need days of votes, so a new model shows up here first. `ranked` holds
+    the ids of every model that some ranking already lists.
+    """
+    out = {}
+    # Models released together are ordered by price, so the larger one comes first.
+    for m in sorted(models, key=lambda m: (-m["created"], -float((m.get("pricing") or {}).get("completion") or 0))):
+        maker, _, name = m["name"].partition(": ")
+        org = org_key(maker)
+        org = ORG_ALIAS.get(org, org)
+        date = dt.datetime.fromtimestamp(m["created"], dt.timezone.utc).date()
+        # ":" marks a price variant and "~" an alias of a model that is already listed.
+        if not name or ":" in m["id"] or m["id"].startswith("~") or org not in ORG_NAMES or (today - date).days > days:
+            continue
+        makes = (m.get("architecture") or {}).get("output_modalities") or ["text"]
+        kind = next((k for k in ("video", "image", "audio") if k in makes), "text")
+        i = same_key(name)
+        if i not in out:
+            out[i] = dict(id=i, name=split(name)[0], org=org, org_name=maker, date=date.isoformat(), kind=kind, ranked=listed(i, ranked))
+    return list(out.values())
+
+
 # ---- Titles ----------------------------------------------------------------
 
 def record(history, key, date, leader):
@@ -175,7 +202,7 @@ def main():
     history = load("history.json", {})
     ranks = load("ranks.json", {})
     aa_key = os.environ.get("AA_API_KEY", "").strip()
-    cache, problems, fresh = {}, [], 0
+    cache, problems, fresh, ranked = {}, [], 0, set()
 
     def once(kind, name, fn):
         if (kind, name) not in cache:
@@ -198,6 +225,7 @@ def main():
             try:
                 rows = aa_rows(once("aa", f["aa"], lambda: fetch_aa(f["aa"], aa_key)), f["aa_rule"])
                 check(rows)
+                ranked |= {r["id"] for r in rows}
                 second, second_all = dict(source=AA, date=today, rows=rows[:TOP]), rows
             except Exception as e:
                 problems.append(f"{key}: Artificial Analysis: {e}")
@@ -205,6 +233,7 @@ def main():
             if f.get("arena"):
                 raw = once("arena", f["arena"], lambda: fetch_arena(f["arena"]))
                 date, rows = arena_rows(raw, costs() if f["rule"] == "value" else None)
+                ranked |= {r["id"] for r in rows}
                 rows = apply_rule(rows, f["rule"])
                 check(rows)
                 main_ = dict(source=ARENA, date=date, rows=rows[:TOP])
@@ -223,6 +252,14 @@ def main():
             entry["second"] = second
         if entry.get("main"):
             current["fields"][key] = entry
+
+    try:
+        new = releases(json.loads(get(ROUTER))["data"], ranked, now.date())
+        if not new:
+            raise BadData("no recent models")
+        current["new"] = new
+    except Exception as e:
+        problems.append(f"new releases: {e}")
 
     for p in problems:
         print("::warning::" + p)

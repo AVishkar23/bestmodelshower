@@ -157,7 +157,7 @@ def go(root, key=""):
 def footer(checked, sources, key="overall"):
     more = f' Second opinions, voice, music and speed from <a href="{SOURCE_URL[AA]}">{AA}</a>.' if AA in sources else ""
     return f"""<footer><p>Last checked <time data-checked datetime="{checked.isoformat()}">{checked:%b} {checked.day}, {checked:%H:%M} UTC</time>.</p>
-<p>Rankings from <a href="{SOURCE_URL[ARENA]}">Arena</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with model names tidied.{more} This site is independent and not connected to any company listed. {credit(key)}</p></footer>"""
+<p>Rankings from <a href="{SOURCE_URL[ARENA]}">Arena</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, with model names tidied.{more} Release dates from <a href="https://openrouter.ai/models">OpenRouter</a>. This site is independent and not connected to any company listed. {credit(key)}</p></footer>"""
 
 
 def categories(live):
@@ -217,7 +217,7 @@ def card(key, title, name, by, href):
     return f"""<li><a class="tile {TONE[key]}" href="{href}" data-go><h2>{e(title)}</h2><div class="pic">{art(key)}</div>{poster(name)}<p>{e(by)}</p></a></li>"""
 
 
-def home(cats, ups, checked, sources):
+def home(cats, ups, new, checked, sources, today):
     cards = [card(a, t, xs[0].top["name"], f"{org(xs[0].top)}, {xs[0].held()}", go(".", xs[0].key)) for a, t, _, xs in cats[1:]]
     if ups:
         cards.insert(0, card("trending", "Trending", ups[0]["name"], f"{org(ups[0])}, up {plural(ups[0]['gain'], 'place')} this month", go(".", "trending")))
@@ -226,13 +226,40 @@ def home(cats, ups, checked, sources):
                 f"{o.top['name']} is the best AI model overall. See the best for image, video, coding, agents and more, checked every day.",
                 f"""<main><a class="front" href="{go('.', 'overall')}" data-go style="--em:{width(o.top['name']):.3f}">{poster(o.top['name'])}<p class="script">Best overall</p>{art('overall', True)}
 <h1>The best AI models right now, one winner per category</h1><p class="by"><b>{e(org(o.top))}</b><br>{e(o.held().capitalize())}</p></a>
-<ul class="tiles">{''.join(cards)}</ul></main>{footer(checked, sources)}""", home=True)
+{fresh(new, today)}<ul class="tiles">{''.join(cards)}</ul></main>{footer(checked, sources)}""", home=True)
 
 
-def picker(cats, ups, here):
+def recent(new, today, days=30):
+    return [m for m in new if (today - day(m["date"])).days <= days]
+
+
+def released(m, today):
+    n = (today - day(m["date"])).days
+    return "today" if n <= 0 else "yesterday" if n == 1 else nice(day(m["date"]), today)
+
+
+def fresh(new, today):
+    """The strip under the statue: the newest models, ranked or not."""
+    new = recent(new, today)[:4]
+    if not new:
+        return ""
+    items = "".join(f'<li><b>{e(m["name"])}</b><span>{e(org(m))}, {released(m, today)}</span></li>' for m in new)
+    return f'<a class="fresh" href="{go(".", "new")}" data-go><h2 class="script">Just released</h2><ul>{items}</ul></a>'
+
+
+def new_page(new, cats, ups, checked, sources, today):
+    rows = "".join(f'<li><div><b>{e(m["name"])}</b><small>{e(org(m))}</small></div><span class="s">{released(m, today).capitalize()}<small>{"Ranked" if m["ranked"] else "Not ranked yet"}</small></span></li>' for m in new)
+    return page(f"Just released AI models | {NAME}", f"{new[0]['name']} is the newest AI model from a major maker. See everything released in the past 30 days.", f"""{picker(cats, ups, 'new', True)}
+<main class="prose"><h1 class="poster">Just released</h1><p>New models from the major AI companies in the past 30 days. Rankings need people’s votes, which usually takes a few days, so a model can be out before it can win a category.</p>
+<ol class="rank new">{rows}</ol></main>{footer(checked, sources)}""", path="new/")
+
+
+def picker(cats, ups, here, new=False):
     items = [(s, xs[0].key, here in [x.key for x in xs]) for _, _, s, xs in cats]
     if ups:
         items.insert(1, ("Trending", "trending", here == "trending"))
+    if new:
+        items.insert(2 if ups else 1, ("New", "new", here == "new"))
     return '<nav aria-label="Categories"><ul class="pick">' + "".join(
         f'<li><a href="{go("..", k)}" data-go{" aria-current=page" if on else ""}>{e(s)}</a></li>' for s, k, on in items) + "</ul></nav>"
 
@@ -253,7 +280,7 @@ def header(key, title, name, by):
     return f'<div class="head {TONE[key]}"><h1 class="script">{e(title)}</h1>{art(key, True)}<div>{poster(name)}<p>{e(by)}</p></div></div>'
 
 
-def field_page(x, cat, cats, ups, checked, sources, today):
+def field_page(x, cat, cats, ups, new, checked, sources, today):
     key, title, _, group = cat
     tabs = ""
     if len(group) > 1:
@@ -268,17 +295,19 @@ def field_page(x, cat, cats, ups, checked, sources, today):
         items = "".join(f"<li><span>{i + 1}. {e(r['name'])}</span><span>{score(r, x.f['aa_rule'], True)}</span></li>" for i, r in enumerate(x.second["rows"][:5]))
         second = f"<details><summary>Second opinion from {AA}</summary><ol>{items}</ol></details>"
     src = x.main["source"]
-    body = f"""{picker(cats, ups, x.key)}<main>{header(key, title, x.top["name"], f"{org(x.top)}, {x.held()}")}{tabs}
+    wait = [m["name"] for m in recent(new, today, 14) if not m["ranked"] and m["kind"] == "text"][:4] if key in ("overall", "coding", "agents") else []
+    waiting = f'<p>Not ranked yet: {e(", ".join(wait))}. <a href="{go("..", "new")}" data-go>See new releases</a></p>' if wait else ""
+    body = f"""{picker(cats, ups, x.key, bool(new))}<main>{header(key, title, x.top["name"], f"{org(x.top)}, {x.held()}")}{tabs}
 <div class="body"><div class="say"><p>{e(x.f['how'])} {UNIT.get(x.rule, 'Higher scores are better.')}</p>
 <p>{e(x.lead())} {e(x.other())} <span class="quiet">Ranked by <a href="{SOURCE_URL[src]}">{src}</a> on {nice(x.date, today)}.</span></p>
-{second}<details><summary>Past winners</summary><ul>{''.join(reversed(past))}</ul></details></div>{ranking(x.rows, x.rule)}</div></main>{footer(checked, sources, key)}"""
+{waiting}{second}<details><summary>Past winners</summary><ul>{''.join(reversed(past))}</ul></details></div>{ranking(x.rows, x.rule)}</div></main>{footer(checked, sources, key)}"""
     label = title if len(group) == 1 else f"{title}: {x.f['tab'].lower()}"
     return page(f"{label}, {x.top['name']} | {NAME}", f"{x.top['name']} by {org(x.top)} is in first place. See the full top {len(x.rows)}.", body, path=f"{x.key}/")
 
 
-def trending_page(ups, cats, checked, sources):
+def trending_page(ups, cats, new, checked, sources):
     rows = "".join(f'<li><span class="n poster">{i + 1}</span><div><b>{e(m["name"])}</b><small>{e(org(m))}. {e(standing(m["places"]))}.</small></div><span class="s up"><i></i>{m["gain"]}</span></li>' for i, m in enumerate(ups))
-    return page(f"Trending AI models | {NAME}", f"{ups[0]['name']} is climbing the AI rankings fastest right now.", f"""{picker(cats, ups, 'trending')}
+    return page(f"Trending AI models | {NAME}", f"{ups[0]['name']} is climbing the AI rankings fastest right now.", f"""{picker(cats, ups, 'trending', bool(new))}
 <main>{header('trending', 'Trending', ups[0]['name'], f"{org(ups[0])}, up {plural(ups[0]['gain'], 'place')} this month")}
 <div class="body"><div class="say"><p>The models that climbed the most places in the past 30 days, added up across every top 10.</p></div><ol class="rank">{rows}</ol></div></main>{footer(checked, sources, 'trending')}""", path="trending/")
 
@@ -292,7 +321,7 @@ def about(live, cats, ups, checked, sources):
 <h2 class="poster">What “it’s close” means</h2><p>Every score has a margin of error. When second place is within that margin, the lead could be chance, so the page says it’s close.</p>
 <h2 class="poster">What “trending” means</h2><p>Trending adds up the places a model climbed in the past 30 days across every top 10. Entering a top 10 from outside counts as starting in 11th. It measures rankings, not downloads or searches. Value, open and fastest are left out, because they reuse rankings that are already counted.</p>
 <h2 class="poster">How winners are counted</h2><p>Many models are ranked at several settings, such as High and Max. They count as one model, so a switch between settings is not a new winner.</p>
-<h2 class="poster">How fresh it is</h2><p>The site checks its sources every day. Some rankings change daily and others every few weeks, so each page shows the date of its ranking.</p>
+<h2 class="poster">How fresh it is</h2><p>The site checks its sources every four hours. New models appear under Just released within hours. They enter the rankings once enough people have voted on them, which usually takes a few days. Each page shows the date of its ranking.</p>
 <h2 class="poster">The artwork</h2><p>Every picture is a real object or painting from The Met in New York, free to use through its Open Access program. Each was picked to suit its category, like a 1462 astrolabe, an early calculating instrument, for coding.</p>
 <h2 class="poster">What it can’t tell you</h2><p>First place means people preferred its results most often, or it scored highest on tests. Another model may suit your own work better.</p></main>{footer(checked, sources)}"""
     return page(f"How it works | {NAME}", "Where the rankings come from and how winners are decided.", body, path="how-it-works/")
@@ -322,14 +351,17 @@ def main():
     live = [Field(f, cur["fields"][f["key"]], hist[f["key"]], today) for f in FIELDS if f["key"] in cur["fields"]]
     sources = {b["source"] for x in live for b in (x.main, x.second) if b}
     cats, ups = categories(live), climbers(ranks, today, show=10)
+    new = recent(cur.get("new", []), today)
     shutil.rmtree(DIST, ignore_errors=True)
     DIST.mkdir()
     for n in ("display.woff2", "text.woff2", "script.woff2", "FONT-LICENSE.txt"):
         shutil.copy(SITE / n, DIST)
-    pages = {"": home(cats, ups, checked, sources), "how-it-works": about(live, cats, ups, checked, sources),
-             **{x.key: field_page(x, c, cats, ups, checked, sources, today) for c in cats for x in c[3]}}
+    pages = {"": home(cats, ups, new, checked, sources, today), "how-it-works": about(live, cats, ups, checked, sources),
+             **{x.key: field_page(x, c, cats, ups, new, checked, sources, today) for c in cats for x in c[3]}}
     if ups:
-        pages["trending"] = trending_page(ups, cats, checked, sources)
+        pages["trending"] = trending_page(ups, cats, new, checked, sources)
+    if new:
+        pages["new"] = new_page(new, cats, ups, checked, sources, today)
     for p, text in pages.items():
         (DIST / p).mkdir(exist_ok=True)
         (DIST / p / "index.html").write_text(text)

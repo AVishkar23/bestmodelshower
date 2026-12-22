@@ -64,11 +64,12 @@ ORG_NAMES = {
     "openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "meta": "Meta", "xai": "xAI", "bytedance": "ByteDance",
     "alibaba": "Alibaba", "moonshot": "Moonshot", "deepseek": "DeepSeek", "minimax": "MiniMax", "microsoft": "Microsoft",
     "zai": "Z.ai", "tencent": "Tencent", "kling": "Kling", "mistral": "Mistral", "xiaomi": "Xiaomi", "nvidia": "Nvidia",
-    "bfl": "Black Forest Labs", "ibm": "IBM",
+    "bfl": "Black Forest Labs", "ibm": "IBM", "amazon": "Amazon", "stepfun": "StepFun", "cohere": "Cohere",
+    "thinkingmachines": "Thinking Machines", "elevenlabs": "ElevenLabs", "runway": "Runway", "luma": "Luma",
 }
 ORG_ALIAS = {
     "microsoftai": "microsoft", "microsoftazure": "microsoft", "zhipu": "zai", "zhipuai": "zai",
     "moonshotai": "moonshot", "kimi": "moonshot", "spacexai": "xai", "bytedanceseed": "bytedance",
     "alibabacloud": "alibaba", "qwen": "alibaba", "klingai": "kling", "kuaishou": "kling",
-    "mistralai": "mistral", "googledeepmind": "google", "metaai": "meta", "blackforestlabs": "bfl",
+    "mistralai": "mistral", "googledeepmind": "google", "metaai": "meta", "blackforestlabs": "bfl", "thinky": "thinkingmachines", "lumaai": "luma", "runwayml": "runway",
 }

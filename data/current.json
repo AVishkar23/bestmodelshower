@@ -1629,5 +1629,160 @@
    }
   }
  },
- "checked": "2026-12-22T08:10+00:00"
+ "checked": "2026-12-22T08:47+00:00",
+ "new": [
+  {
+   "id": "gpt6.2cyber",
+   "name": "GPT-6.2 Cyber",
+   "org": "openai",
+   "org_name": "OpenAI",
+   "date": "2026-12-21",
+   "kind": "text",
+   "ranked": false
+  },
+  {
+   "id": "claudeopus5.6",
+   "name": "Claude Opus 5.6",
+   "org": "anthropic",
+   "org_name": "Anthropic",
+   "date": "2026-12-21",
+   "kind": "text",
+   "ranked": false
+  },
+  {
+   "id": "claudesonnet5.6",
+   "name": "Claude Sonnet 5.6",
+   "org": "anthropic",
+   "org_name": "Anthropic",
+   "date": "2026-12-21",
+   "kind": "text",
+   "ranked": false
+  },
+  {
+   "id": "museglimmer1.5",
+   "name": "Muse Glimmer 1.5",
+   "org": "meta",
+   "org_name": "Meta",
+   "date": "2026-12-18",
+   "kind": "text",
+   "ranked": false
+  },
+  {
+   "id": "geminihelium",
+   "name": "Gemini Helium",
+   "org": "google",
+   "org_name": "Google",
+   "date": "2026-12-18",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "mistral5flash",
+   "name": "Mistral 5 Flash",
+   "org": "mistral",
+   "org_name": "Mistral",
+   "date": "2026-12-17",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "mistral5nano",
+   "name": "Mistral 5 Nano",
+   "org": "mistral",
+   "org_name": "Mistral",
+   "date": "2026-12-17",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "lyria4",
+   "name": "Lyria 4",
+   "org": "google",
+   "org_name": "Google",
+   "date": "2026-12-15",
+   "kind": "audio",
+   "ranked": false
+  },
+  {
+   "id": "deepseekv4.1flash1214",
+   "name": "DeepSeek V4.1 Flash 1214",
+   "org": "deepseek",
+   "org_name": "DeepSeek",
+   "date": "2026-12-14",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "gpt6.3astra",
+   "name": "GPT-6.3 Astra",
+   "org": "openai",
+   "org_name": "OpenAI",
+   "date": "2026-12-11",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "nanobanana3",
+   "name": "Nano Banana 3",
+   "org": "google",
+   "org_name": "Google",
+   "date": "2026-12-08",
+   "kind": "image",
+   "ranked": true
+  },
+  {
+   "id": "museember1.1",
+   "name": "Muse Ember 1.1",
+   "org": "meta",
+   "org_name": "Meta",
+   "date": "2026-12-08",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "qwen435ba3b",
+   "name": "Qwen4 35B A3B",
+   "org": "alibaba",
+   "org_name": "Qwen",
+   "date": "2026-12-04",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "minimaxm4",
+   "name": "MiniMax M4",
+   "org": "minimax",
+   "org_name": "MiniMax",
+   "date": "2026-12-03",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "glm5.4",
+   "name": "GLM 5.4",
+   "org": "zai",
+   "org_name": "Z.ai",
+   "date": "2026-12-02",
+   "kind": "text",
+   "ranked": true
+  },
+  {
+   "id": "step5",
+   "name": "Step 5",
+   "org": "stepfun",
+   "org_name": "StepFun",
+   "date": "2026-11-30",
+   "kind": "text",
+   "ranked": false
+  },
+  {
+   "id": "mimov2.6flashmopd",
+   "name": "MiMo-V2.6-Flash-MOPD",
+   "org": "xiaomi",
+   "org_name": "Xiaomi",
+   "date": "2026-11-23",
+   "kind": "text",
+   "ranked": false
+  }
+ ]
 }

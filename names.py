@@ -63,5 +63,13 @@ def same_key(name):
     return re.sub(r"[^a-z0-9.]", "", split(name)[0].lower())
 
 
+def listed(key, ranked):
+    """Whether a ranking holds this model, allowing for a family name in front
+    ('Gemini Nano Banana 3' for 'Nano Banana 3') and for a full date behind."""
+    short = lambda k: re.sub(r"20\d\d(\d{4})$", r"\1", k)
+    key = short(key)
+    return any(r == key or (len(key) > 7 and r.endswith(key)) for r in map(short, ranked))
+
+
 def org_key(name):
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())

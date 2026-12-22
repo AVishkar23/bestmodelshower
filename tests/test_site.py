@@ -15,7 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import build
 import update
 from fields import BY_KEY, CATEGORIES, FIELDS
-from names import same_key, split
+from names import listed, same_key, split
 
 
 def arena(names, date="2026-12-21", licenses=None, **extra):
@@ -47,6 +47,13 @@ class Names(unittest.TestCase):
             "o3-2025-04-16": ("o3", ""),
         }.items():
             self.assertEqual(split(raw), want)
+
+    def test_listed_under_a_longer_name(self):
+        ranked = {same_key("Gemini Nano Banana 3"), same_key("DeepSeek-V4.1-Flash-20261214 (Max)"), same_key("Claude Opus 5.5 (Max)")}
+        self.assertTrue(listed(same_key("Nano Banana 3"), ranked))
+        self.assertTrue(listed(same_key("DeepSeek V4.1 Flash 1214"), ranked))
+        self.assertFalse(listed(same_key("Claude Opus 5.6"), ranked))
+        self.assertFalse(listed(same_key("Claude Opus 5"), ranked))
 
     def test_same_model(self):
         self.assertEqual(same_key("claude-opus-5.5-high"), same_key("Claude Opus 5.5 (Max)"))
@@ -98,9 +105,22 @@ class Trending(unittest.TestCase):
         self.assertEqual([m["name"] for m in ranks["x"]["2026-12-21"]], ["A", "B"])
 
 
+class Releases(unittest.TestCase):
+    def test_keeps_real_new_models(self):
+        now = int(dt.datetime(2026, 12, 21, 18, tzinfo=dt.timezone.utc).timestamp())
+        m = lambda i, n, t=now, out="text": dict(id=i, name=n, created=t, architecture=dict(output_modalities=[out]))
+        got = update.releases([
+            m("anthropic/claude-opus-5.6", "Anthropic: Claude Opus 5.6"), m("google/gemini-x:batch", "Google: Gemini X (batch)"),
+            m("~google/gemini-latest", "Google: Gemini Latest"), m("tiny/lab-1", "Tiny Lab: Lab 1"),
+            m("openai/gpt-old", "OpenAI: GPT-Old", now - 40 * 86400), m("openai/gpt-6.3-astra", "OpenAI: GPT-6.3 Astra", now - 10 * 86400),
+        ], {same_key("GPT-6.3 Astra (Max)")}, dt.date(2026, 12, 22))
+        self.assertEqual([(g["name"], g["date"], g["ranked"]) for g in got],
+                         [("Claude Opus 5.6", "2026-12-21", False), ("GPT-6.3 Astra", "2026-12-11", True)])
+
+
 class EndToEnd(unittest.TestCase):
     def run_update(self, tmp, arena_fn, aa_fn=None, key=""):
-        with mock.patch.object(update, "DATA", tmp), mock.patch.object(update, "fetch_arena", arena_fn), \
+        with mock.patch.object(update, "DATA", tmp), mock.patch.object(update, "fetch_arena", arena_fn), mock.patch.object(update, "get", mock.Mock(side_effect=OSError("offline"))), \
              mock.patch.object(update, "fetch_aa", aa_fn or mock.Mock(side_effect=AssertionError)), \
              mock.patch.dict(os.environ, {"AA_API_KEY": key}), contextlib.redirect_stdout(io.StringIO()):
             update.main()

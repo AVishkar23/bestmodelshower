@@ -26,6 +26,10 @@ To use your own domain, add it under **Settings > Pages > Custom domain**.
 
 Run it locally: `pip install -r requirements.txt && python update.py && python build.py && python -m http.server -d dist`
 
+## New releases
+
+New models come from [OpenRouter](https://openrouter.ai/models)'s public model list and are shown as Just released until a ranking lists them. Only makers named in `ORG_NAMES` in `fields.py` are included.
+
 ## When a source fails
 
 The affected fields keep their last good ranking, with its date. If nothing can be fetched, the job fails, the live site stays as it was and GitHub emails you.

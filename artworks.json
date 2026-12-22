@@ -1,0 +1,242 @@
+{
+ "overall": {
+  "id": 12019,
+  "title": "Victory",
+  "artist": "Augustus Saint-Gaudens",
+  "date": "1892–1903",
+  "size": [
+   897,
+   1000
+  ],
+  "sizes": {
+   "-s": [
+    628,
+    700
+   ],
+   "l": [
+    897,
+    1000
+   ]
+  }
+ },
+ "trending": {
+  "id": 45434,
+  "title": "The Great Wave",
+  "artist": "Katsushika Hokusai",
+  "date": "about 1830–32",
+  "size": [
+   640,
+   393
+  ],
+  "sizes": {
+   "-s": [
+    400,
+    246
+   ],
+   "l": [
+    1000,
+    614
+   ]
+  }
+ },
+ "image": {
+  "id": 436532,
+  "title": "Self-Portrait with a Straw Hat",
+  "artist": "Vincent van Gogh",
+  "date": "1887",
+  "size": [
+   394,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    342,
+    400
+   ],
+   "l": [
+    856,
+    1000
+   ]
+  }
+ },
+ "video": {
+  "id": 207018,
+  "title": "Galloping horse",
+  "artist": "Francesco Fanelli",
+  "date": "17th century",
+  "size": [
+   460,
+   305
+  ],
+  "sizes": {
+   "-s": [
+    400,
+    265
+   ],
+   "l": [
+    1000,
+    663
+   ]
+  }
+ },
+ "coding": {
+  "id": 923639,
+  "title": "Astrolabe",
+  "artist": "Regiomontanus",
+  "date": "1462",
+  "size": [
+   337,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    293,
+    400
+   ],
+   "l": [
+    732,
+    1000
+   ]
+  }
+ },
+ "agents": {
+  "id": 35936,
+  "title": "Armor for field and tilt",
+  "artist": "",
+  "date": "about 1550–75",
+  "size": [
+   160,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    275,
+    400
+   ],
+   "l": [
+    555,
+    806
+   ]
+  }
+ },
+ "search": {
+  "id": 193606,
+  "title": "Celestial globe with clockwork",
+  "artist": "Gerhard Emmoser",
+  "date": "1579",
+  "size": [
+   310,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    270,
+    400
+   ],
+   "l": [
+    675,
+    1000
+   ]
+  }
+ },
+ "voice": {
+  "id": 547952,
+  "title": "Theatrical mask",
+  "artist": "",
+  "date": "2nd century",
+  "size": [
+   440,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    383,
+    400
+   ],
+   "l": [
+    958,
+    1000
+   ]
+  }
+ },
+ "music": {
+  "id": 447617,
+  "title": "Bottle in the form of a lute player",
+  "artist": "",
+  "date": "early 20th century",
+  "size": [
+   311,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    270,
+    400
+   ],
+   "l": [
+    675,
+    1000
+   ]
+  }
+ },
+ "value": {
+  "id": 39385,
+  "title": "Coin of Kanishka",
+  "artist": "",
+  "date": "about 130",
+  "size": [
+   460,
+   454
+  ],
+  "sizes": {
+   "-s": [
+    400,
+    395
+   ],
+   "l": [
+    1000,
+    987
+   ]
+  }
+ },
+ "open": {
+  "id": 191472,
+  "title": "Padlock with key",
+  "artist": "",
+  "date": "16th century",
+  "size": [
+   457,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    398,
+    400
+   ],
+   "l": [
+    994,
+    1000
+   ]
+  }
+ },
+ "speed": {
+  "id": 205648,
+  "title": "Mercury",
+  "artist": "Giambologna",
+  "date": "17th or 18th century",
+  "size": [
+   135,
+   460
+  ],
+  "sizes": {
+   "-s": [
+    117,
+    400
+   ],
+   "l": [
+    293,
+    1000
+   ]
+  }
+ }
+}

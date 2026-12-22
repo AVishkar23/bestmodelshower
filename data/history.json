@@ -1,0 +1,960 @@
+{
+ "overall": {
+  "last": "2026-12-20",
+  "reigns": [
+   {
+    "from": "2025-04-23",
+    "name": "o3",
+    "id": "o3",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2025-06-24",
+    "name": "Gemini 2.5 Pro",
+    "id": "gemini2.5pro",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-08-07",
+    "name": "GPT-5",
+    "id": "gpt5",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2025-08-21",
+    "name": "Gemini 2.5 Pro",
+    "id": "gemini2.5pro",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-10-03",
+    "name": "Claude Sonnet 4.5",
+    "id": "claudesonnet4.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2025-10-07",
+    "name": "Gemini 2.5 Pro",
+    "id": "gemini2.5pro",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-11-16",
+    "name": "Gemini 3 Pro",
+    "id": "gemini3pro",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-02-06",
+    "name": "Claude Opus 4.6",
+    "id": "claudeopus4.6",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-04-17",
+    "name": "Claude Opus 4.7",
+    "id": "claudeopus4.7",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-05-12",
+    "name": "Claude Opus 4.6",
+    "id": "claudeopus4.6",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-06-10",
+    "name": "Claude Fable 5",
+    "id": "claudefable5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-09-25",
+    "name": "Claude Opus 5.5",
+    "id": "claudeopus5.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-09-30",
+    "name": "Gemini 4 Argon",
+    "id": "gemini4argon",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-10-28",
+    "name": "Gemini 4 Carbon",
+    "id": "gemini4carbon",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-12-15",
+    "name": "GPT-6.3 Astra",
+    "id": "gpt6.3astra",
+    "org": "openai",
+    "org_name": "openai"
+   }
+  ]
+ },
+ "coding": {
+  "last": "2026-12-21",
+  "reigns": [
+   {
+    "from": "2025-11-12",
+    "name": "Claude Sonnet 4.5",
+    "id": "claudesonnet4.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2025-11-16",
+    "name": "Gemini 3 Pro",
+    "id": "gemini3pro",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-11-26",
+    "name": "Claude Opus 4.5",
+    "id": "claudeopus4.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-02-06",
+    "name": "Claude Opus 4.6",
+    "id": "claudeopus4.6",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-04-17",
+    "name": "Claude Opus 4.7",
+    "id": "claudeopus4.7",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-06-10",
+    "name": "Claude Fable 5",
+    "id": "claudefable5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-07-12",
+    "name": "GPT-5.6 Sol",
+    "id": "gpt5.6sol",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-07-16",
+    "name": "Kimi K3",
+    "id": "kimik3",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   },
+   {
+    "from": "2026-07-27",
+    "name": "Claude Opus 5",
+    "id": "claudeopus5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-09-01",
+    "name": "Qwen 3.8 Max",
+    "id": "qwen3.8max",
+    "org": "alibaba",
+    "org_name": "alibaba"
+   },
+   {
+    "from": "2026-09-02",
+    "name": "Claude Fable 5.1",
+    "id": "claudefable5.1",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-09-05",
+    "name": "GPT-6 Astra",
+    "id": "gpt6astra",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-09-23",
+    "name": "Claude Opus 5.5",
+    "id": "claudeopus5.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-11-10",
+    "name": "Claude Fable 5.2",
+    "id": "claudefable5.2",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-12-02",
+    "name": "Claude Opus 5.5",
+    "id": "claudeopus5.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-12-08",
+    "name": "Claude Fable 5.2",
+    "id": "claudefable5.2",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-12-10",
+    "name": "Claude Opus 5.5",
+    "id": "claudeopus5.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-12-13",
+    "name": "GPT-6.3 Astra",
+    "id": "gpt6.3astra",
+    "org": "openai",
+    "org_name": "openai"
+   }
+  ]
+ },
+ "agents": {
+  "last": "2026-12-21",
+  "reigns": [
+   {
+    "from": "2026-06-04",
+    "name": "GPT 5.5",
+    "id": "gpt5.5",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-06-12",
+    "name": "Claude Fable 5",
+    "id": "claudefable5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-08-03",
+    "name": "Claude Opus 5",
+    "id": "claudeopus5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-08-11",
+    "name": "Claude Fable 5",
+    "id": "claudefable5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-08-12",
+    "name": "Claude Opus 5",
+    "id": "claudeopus5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-09-05",
+    "name": "Claude Fable 5.1",
+    "id": "claudefable5.1",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-10-08",
+    "name": "Claude Opus 5.5",
+    "id": "claudeopus5.5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-11-11",
+    "name": "Claude Fable 5.2",
+    "id": "claudefable5.2",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   }
+  ]
+ },
+ "search": {
+  "last": "2026-11-19",
+  "reigns": [
+   {
+    "from": "2025-08-07",
+    "name": "o3",
+    "id": "o3",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2025-08-14",
+    "name": "GPT-5",
+    "id": "gpt5",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2025-08-21",
+    "name": "o3",
+    "id": "o3",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2025-12-03",
+    "name": "Gemini 3 Pro",
+    "id": "gemini3pro",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-12-18",
+    "name": "Grok 4.1 Fast",
+    "id": "grok4.1fast",
+    "org": "xai",
+    "org_name": "xai"
+   },
+   {
+    "from": "2026-01-09",
+    "name": "Gemini 3 Pro",
+    "id": "gemini3pro",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-01-29",
+    "name": "Gemini 3 Flash",
+    "id": "gemini3flash",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-02-25",
+    "name": "Grok 4.20",
+    "id": "grok4.20",
+    "org": "xai",
+    "org_name": "xai"
+   },
+   {
+    "from": "2026-04-27",
+    "name": "GPT-5.5",
+    "id": "gpt5.5",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-05-01",
+    "name": "Claude Opus 4.6",
+    "id": "claudeopus4.6",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-05-08",
+    "name": "GPT-5.5",
+    "id": "gpt5.5",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-06-12",
+    "name": "Claude Fable 5",
+    "id": "claudefable5",
+    "org": "anthropic",
+    "org_name": "anthropic"
+   },
+   {
+    "from": "2026-08-24",
+    "name": "GPT-5.6 Sol",
+    "id": "gpt5.6sol",
+    "org": "openai",
+    "org_name": "openai"
+   }
+  ]
+ },
+ "images": {
+  "last": "2026-12-16",
+  "reigns": [
+   {
+    "from": "2025-01-22",
+    "name": "Imagen 3.0",
+    "id": "imagen3.0",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-06-03",
+    "name": "GPT-Image-1",
+    "id": "gptimage1",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2025-08-04",
+    "name": "Imagen Ultra 4.0",
+    "id": "imagenultra4.0",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-08-14",
+    "name": "Gemini 2.5 Flash Image",
+    "id": "gemini2.5flashimage",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-10-01",
+    "name": "Hunyuan Image 3.0",
+    "id": "hunyuanimage3.0",
+    "org": "tencent",
+    "org_name": "tencent"
+   },
+   {
+    "from": "2025-11-21",
+    "name": "Gemini 3 Pro Image",
+    "id": "gemini3proimage",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-12-16",
+    "name": "GPT-Image-1.5",
+    "id": "gptimage1.5",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-02-25",
+    "name": "Gemini 3.1 Flash Image",
+    "id": "gemini3.1flashimage",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-04-21",
+    "name": "GPT-Image-2",
+    "id": "gptimage2",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-09-08",
+    "name": "GPT-Image-2.5 Sunburst",
+    "id": "gptimage2.5sunburst",
+    "org": "openai",
+    "org_name": "openai"
+   }
+  ]
+ },
+ "image-editing": {
+  "last": "2026-12-16",
+  "reigns": [
+   {
+    "from": "2025-06-24",
+    "name": "GPT-Image-1",
+    "id": "gptimage1",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2025-08-14",
+    "name": "Gemini 2.5 Flash Image",
+    "id": "gemini2.5flashimage",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-11-21",
+    "name": "Gemini 3 Pro Image",
+    "id": "gemini3proimage",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-01-26",
+    "name": "ChatGPT Image",
+    "id": "chatgptimage",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-04-21",
+    "name": "GPT-Image-2",
+    "id": "gptimage2",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-09-08",
+    "name": "GPT-Image-2.5 Sunburst",
+    "id": "gptimage2.5sunburst",
+    "org": "openai",
+    "org_name": "openai"
+   }
+  ]
+ },
+ "video": {
+  "last": "2026-12-21",
+  "reigns": [
+   {
+    "from": "2025-08-07",
+    "name": "Veo 3 Fast",
+    "id": "veo3fast",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-11-05",
+    "name": "Veo 3.1 Fast",
+    "id": "veo3.1fast",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-11-06",
+    "name": "Veo 3.1",
+    "id": "veo3.1",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-11-09",
+    "name": "Veo 3.1 Fast",
+    "id": "veo3.1fast",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-01-21",
+    "name": "Veo 3.1",
+    "id": "veo3.1",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-04-07",
+    "name": "Dreamina Seedance 2.0",
+    "id": "dreaminaseedance2.0",
+    "org": "bytedance",
+    "org_name": "bytedance"
+   },
+   {
+    "from": "2026-06-11",
+    "name": "Gemini Omni Flash",
+    "id": "geminiomniflash",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-08-27",
+    "name": "Gemini Omni 1.1 Flash",
+    "id": "geminiomni1.1flash",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-11-05",
+    "name": "Gemini Omni 1.2 Flash",
+    "id": "geminiomni1.2flash",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-12-16",
+    "name": "Muse Video 2",
+    "id": "musevideo2",
+    "org": "meta",
+    "org_name": "meta"
+   }
+  ]
+ },
+ "image-to-video": {
+  "last": "2026-12-21",
+  "reigns": [
+   {
+    "from": "2025-08-07",
+    "name": "Veo 3",
+    "id": "veo3",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-08-14",
+    "name": "Veo 3 Fast",
+    "id": "veo3fast",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-08-27",
+    "name": "Veo 3",
+    "id": "veo3",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-10-01",
+    "name": "Veo 3 Fast",
+    "id": "veo3fast",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-10-03",
+    "name": "Veo 3",
+    "id": "veo3",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-10-16",
+    "name": "Veo 3.1 Fast",
+    "id": "veo3.1fast",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2025-11-09",
+    "name": "Veo 3.1",
+    "id": "veo3.1",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-02-10",
+    "name": "Grok Imagine Video",
+    "id": "grokimaginevideo",
+    "org": "xai",
+    "org_name": "xai"
+   },
+   {
+    "from": "2026-04-07",
+    "name": "Dreamina Seedance 2.0",
+    "id": "dreaminaseedance2.0",
+    "org": "bytedance",
+    "org_name": "bytedance"
+   },
+   {
+    "from": "2026-05-30",
+    "name": "Grok Imagine Video 1.5",
+    "id": "grokimaginevideo1.5",
+    "org": "xai",
+    "org_name": "xai"
+   },
+   {
+    "from": "2026-06-11",
+    "name": "Gemini Omni Flash",
+    "id": "geminiomniflash",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-06-23",
+    "name": "Dreamina Seedance 2.0",
+    "id": "dreaminaseedance2.0",
+    "org": "bytedance",
+    "org_name": "bytedance"
+   },
+   {
+    "from": "2026-08-12",
+    "name": "MiniMax H3",
+    "id": "minimaxh3",
+    "org": "minimax",
+    "org_name": "minimax"
+   },
+   {
+    "from": "2026-11-05",
+    "name": "Gemini Omni 1.2 Flash",
+    "id": "geminiomni1.2flash",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-12-16",
+    "name": "Muse Video 2",
+    "id": "musevideo2",
+    "org": "meta",
+    "org_name": "meta"
+   }
+  ]
+ },
+ "video-editing": {
+  "last": "2026-12-21",
+  "reigns": [
+   {
+    "from": "2026-03-17",
+    "name": "Grok Imagine Video",
+    "id": "grokimaginevideo",
+    "org": "xai",
+    "org_name": "xai"
+   },
+   {
+    "from": "2026-04-14",
+    "name": "HappyHorse 1.0",
+    "id": "happyhorse1.0",
+    "org": "aorizon",
+    "org_name": "aorizon"
+   },
+   {
+    "from": "2026-04-21",
+    "name": "Dreamina Seedance 2.0",
+    "id": "dreaminaseedance2.0",
+    "org": "bytedance",
+    "org_name": "bytedance"
+   },
+   {
+    "from": "2026-08-12",
+    "name": "MiniMax H3",
+    "id": "minimaxh3",
+    "org": "minimax",
+    "org_name": "minimax"
+   },
+   {
+    "from": "2026-08-17",
+    "name": "Dreamina Seedance 2.5",
+    "id": "dreaminaseedance2.5",
+    "org": "bytedance",
+    "org_name": "bytedance"
+   },
+   {
+    "from": "2026-08-27",
+    "name": "Wan 3.0",
+    "id": "wan3.0",
+    "org": "alibaba",
+    "org_name": "alibaba"
+   },
+   {
+    "from": "2026-12-16",
+    "name": "Muse Video 2",
+    "id": "musevideo2",
+    "org": "meta",
+    "org_name": "meta"
+   }
+  ]
+ },
+ "value": {
+  "last": "2026-12-21",
+  "reigns": [
+   {
+    "from": "2026-11-02",
+    "name": "GPT-6.1 Terra",
+    "id": "gpt6.1terra",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-11-10",
+    "name": "Gemini 4 Argon",
+    "id": "gemini4argon",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-11-15",
+    "name": "GPT-6.1 Terra",
+    "id": "gpt6.1terra",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-11-18",
+    "name": "Gemini 4 Carbon",
+    "id": "gemini4carbon",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-12-02",
+    "name": "Gemini 4 Hydrogen",
+    "id": "gemini4hydrogen",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-12-04",
+    "name": "GPT-6.1 Sol",
+    "id": "gpt6.1sol",
+    "org": "openai",
+    "org_name": "openai"
+   },
+   {
+    "from": "2026-12-12",
+    "name": "Gemini 4 Hydrogen",
+    "id": "gemini4hydrogen",
+    "org": "google",
+    "org_name": "google"
+   },
+   {
+    "from": "2026-12-17",
+    "name": "GPT-6.3 Astra",
+    "id": "gpt6.3astra",
+    "org": "openai",
+    "org_name": "openai"
+   }
+  ]
+ },
+ "open": {
+  "last": "2026-12-20",
+  "reigns": [
+   {
+    "from": "2025-03-30",
+    "name": "DeepSeek V3",
+    "id": "deepseekv3",
+    "org": "deepseek",
+    "org_name": "deepseek"
+   },
+   {
+    "from": "2025-06-17",
+    "name": "DeepSeek R1",
+    "id": "deepseekr1",
+    "org": "deepseek",
+    "org_name": "deepseek"
+   },
+   {
+    "from": "2025-07-17",
+    "name": "Kimi K2",
+    "id": "kimik2",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   },
+   {
+    "from": "2025-08-01",
+    "name": "Qwen 3 235B A22B Instruct 2507",
+    "id": "qwen3235ba22binstruct2507",
+    "org": "alibaba",
+    "org_name": "alibaba"
+   },
+   {
+    "from": "2025-08-27",
+    "name": "Kimi K2",
+    "id": "kimik2",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   },
+   {
+    "from": "2025-09-17",
+    "name": "Qwen 3 235B A22B Instruct 2507",
+    "id": "qwen3235ba22binstruct2507",
+    "org": "alibaba",
+    "org_name": "alibaba"
+   },
+   {
+    "from": "2025-09-30",
+    "name": "Qwen 3 Vl 235B A22B Instruct",
+    "id": "qwen3vl235ba22binstruct",
+    "org": "alibaba",
+    "org_name": "alibaba"
+   },
+   {
+    "from": "2025-10-01",
+    "name": "Qwen 3 235B A22B Instruct 2507",
+    "id": "qwen3235ba22binstruct2507",
+    "org": "alibaba",
+    "org_name": "alibaba"
+   },
+   {
+    "from": "2025-10-03",
+    "name": "GLM-4.6",
+    "id": "glm4.6",
+    "org": "zai",
+    "org_name": "zai"
+   },
+   {
+    "from": "2025-11-16",
+    "name": "Kimi K2 Thinking Turbo",
+    "id": "kimik2thinkingturbo",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   },
+   {
+    "from": "2025-12-30",
+    "name": "GLM-4.7",
+    "id": "glm4.7",
+    "org": "zai",
+    "org_name": "zai"
+   },
+   {
+    "from": "2026-01-29",
+    "name": "Kimi K2.5",
+    "id": "kimik2.5",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   },
+   {
+    "from": "2026-02-10",
+    "name": "GLM-5",
+    "id": "glm5",
+    "org": "zai",
+    "org_name": "zai"
+   },
+   {
+    "from": "2026-04-07",
+    "name": "GLM-5.1",
+    "id": "glm5.1",
+    "org": "zai",
+    "org_name": "zai"
+   },
+   {
+    "from": "2026-07-26",
+    "name": "Kimi K3",
+    "id": "kimik3",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   },
+   {
+    "from": "2026-08-03",
+    "name": "GLM-5.2",
+    "id": "glm5.2",
+    "org": "zai",
+    "org_name": "zai"
+   },
+   {
+    "from": "2026-08-06",
+    "name": "Kimi K3",
+    "id": "kimik3",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   },
+   {
+    "from": "2026-09-11",
+    "name": "GLM-5.3",
+    "id": "glm5.3",
+    "org": "zai",
+    "org_name": "zai"
+   },
+   {
+    "from": "2026-09-13",
+    "name": "Kimi K3",
+    "id": "kimik3",
+    "org": "moonshot",
+    "org_name": "moonshot"
+   }
+  ]
+ }
+}

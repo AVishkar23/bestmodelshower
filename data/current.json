@@ -1629,8 +1629,17 @@
    }
   }
  },
- "checked": "2026-12-25T07:43+00:00",
+ "checked": "2026-12-25T16:39+00:00",
  "new": [
+  {
+   "id": "kimik3.2flash",
+   "name": "Kimi K3.2 Flash",
+   "org": "moonshot",
+   "org_name": "MoonshotAI",
+   "date": "2026-12-25",
+   "kind": "text",
+   "ranked": true
+  },
   {
    "id": "hy4.1flash",
    "name": "Hy4.1 flash",
